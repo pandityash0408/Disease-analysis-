@@ -1,0 +1,152 @@
+{
+  "diabetes": {
+    "best_model": "Decision Tree",
+    "feature_names": [
+      "Pregnancies",
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI",
+      "DiabetesPedigreeFunction",
+      "Age"
+    ],
+    "feature_medians": {
+      "Pregnancies": 3.0,
+      "Glucose": 117.0,
+      "BloodPressure": 72.0,
+      "SkinThickness": 29.0,
+      "Insulin": 125.0,
+      "BMI": 32.4,
+      "DiabetesPedigreeFunction": 0.3825,
+      "Age": 29.0
+    },
+    "models": [
+      {
+        "model": "Decision Tree",
+        "accuracy": 75.97,
+        "precision": 63.93,
+        "recall": 72.22,
+        "f1_score": 67.83,
+        "roc_auc": 76.22,
+        "train_time_sec": 0.0031
+      },
+      {
+        "model": "KNN",
+        "accuracy": 72.73,
+        "precision": 62.0,
+        "recall": 57.41,
+        "f1_score": 59.62,
+        "roc_auc": 79.31,
+        "train_time_sec": 0.0026
+      },
+      {
+        "model": "SVM",
+        "accuracy": 74.03,
+        "precision": 65.22,
+        "recall": 55.56,
+        "f1_score": 60.0,
+        "roc_auc": 79.64,
+        "train_time_sec": 0.0401
+      },
+      {
+        "model": "Random Forest",
+        "accuracy": 73.38,
+        "precision": 65.85,
+        "recall": 50.0,
+        "f1_score": 56.84,
+        "roc_auc": 81.04,
+        "train_time_sec": 0.1407
+      },
+      {
+        "model": "XGBoost",
+        "accuracy": 76.62,
+        "precision": 69.57,
+        "recall": 59.26,
+        "f1_score": 64.0,
+        "roc_auc": 82.96,
+        "train_time_sec": 1.5108
+      }
+    ]
+  },
+  "heart": {
+    "best_model": "Random Forest",
+    "feature_names": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "feature_medians": {
+      "age": 56.0,
+      "sex": 1.0,
+      "cp": 3.0,
+      "trestbps": 130.0,
+      "chol": 244.5,
+      "fbs": 0.0,
+      "restecg": 0.0,
+      "thalach": 153.5,
+      "exang": 0.0,
+      "oldpeak": 0.8,
+      "slope": 2.0,
+      "ca": 0.0,
+      "thal": 3.0
+    },
+    "models": [
+      {
+        "model": "Decision Tree",
+        "accuracy": 77.05,
+        "precision": 70.59,
+        "recall": 85.71,
+        "f1_score": 77.42,
+        "roc_auc": 80.3,
+        "train_time_sec": 0.002
+      },
+      {
+        "model": "KNN",
+        "accuracy": 83.61,
+        "precision": 76.47,
+        "recall": 92.86,
+        "f1_score": 83.87,
+        "roc_auc": 94.05,
+        "train_time_sec": 0.0014
+      },
+      {
+        "model": "SVM",
+        "accuracy": 85.25,
+        "precision": 80.65,
+        "recall": 89.29,
+        "f1_score": 84.75,
+        "roc_auc": 94.37,
+        "train_time_sec": 0.012
+      },
+      {
+        "model": "Random Forest",
+        "accuracy": 88.52,
+        "precision": 83.87,
+        "recall": 92.86,
+        "f1_score": 88.14,
+        "roc_auc": 95.13,
+        "train_time_sec": 0.2858
+      },
+      {
+        "model": "XGBoost",
+        "accuracy": 83.61,
+        "precision": 76.47,
+        "recall": 92.86,
+        "f1_score": 83.87,
+        "roc_auc": 93.51,
+        "train_time_sec": 0.0426
+      }
+    ]
+  }
+}

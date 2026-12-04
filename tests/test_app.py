@@ -89,4 +89,31 @@ def test_delete_nonexistent_prediction_returns_404():
     """Verify deleting a non-existent record returns 404 Not Found."""
     response = client.delete("/api/predictions/999999")
     assert response.status_code == 404
+
+    def test_analyze_pdf_diabetes_report():
+        """Verify PDF lab report upload extracts values, predicts, returns symptoms/preventions, and saves to DB."""
+    with open("sample_pdfs/sample_diabetes_report.pdf", "rb") as f:
+        response = client.post(
+            "/api/analyze-pdf",
+            files={"file": ("sample_diabetes_report.pdf", f, "application/pdf")},
+        )
+    assert response.status_code == 200
+    data = response.json()
+    assert "predicted_disease" in data
+    assert len(data["symptoms"]) > 0
+    assert len(data["preventions"]) > 0
+    assert "Glucose" in data["extracted_values"]["diabetes"]
+
+    # Clean up test record from SQLite
+    del_res = client.delete(f"/api/predictions/{data['prediction_id']}")
+    assert del_res.status_code == 200
+
+
+def test_analyze_pdf_rejects_non_pdf():
+    """Verify non-PDF uploads are cleanly rejected with HTTP 400."""
+    response = client.post(
+        "/api/analyze-pdf",
+        files={"file": ("notes.txt", b"not a pdf", "text/plain")},
+    )
+    assert response.status_code == 400
     
