@@ -1,0 +1,87 @@
+{
+  "best_model": "XGBoost",
+  "f1_improvement_over_baseline": 11.26,
+  "roc_auc_improvement_over_baseline": 47.59,
+  "models": [
+    {
+      "model": "Baseline (Majority)",
+      "accuracy": 74.36,
+      "precision": 74.36,
+      "recall": 100.0,
+      "f1_score": 85.29,
+      "roc_auc": 50.0,
+      "train_time_sec": 0.0003,
+      "best_params": {
+        "strategy": "most_frequent"
+      }
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 71.79,
+      "precision": 84.62,
+      "recall": 75.86,
+      "f1_score": 80.0,
+      "roc_auc": 72.41,
+      "train_time_sec": 4.9289,
+      "best_params": {
+        "max_depth": 3,
+        "min_samples_split": 2
+      }
+    },
+    {
+      "model": "KNN",
+      "accuracy": 87.18,
+      "precision": 92.86,
+      "recall": 89.66,
+      "f1_score": 91.23,
+      "roc_auc": 96.55,
+      "train_time_sec": 0.1409,
+      "best_params": {
+        "n_neighbors": 3,
+        "weights": "uniform"
+      }
+    },
+    {
+      "model": "SVM",
+      "accuracy": 89.74,
+      "precision": 93.1,
+      "recall": 93.1,
+      "f1_score": 93.1,
+      "roc_auc": 96.21,
+      "train_time_sec": 0.4118,
+      "best_params": {
+        "C": 10,
+        "gamma": "auto",
+        "kernel": "rbf"
+      }
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 92.31,
+      "precision": 93.33,
+      "recall": 96.55,
+      "f1_score": 94.92,
+      "roc_auc": 96.21,
+      "train_time_sec": 2.198,
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_split": 2,
+        "n_estimators": 200
+      }
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 94.87,
+      "precision": 96.55,
+      "recall": 96.55,
+      "f1_score": 96.55,
+      "roc_auc": 97.59,
+      "train_time_sec": 2.6897,
+      "best_params": {
+        "learning_rate": 0.2,
+        "max_depth": 3,
+        "n_estimators": 200
+      }
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkinson's Disease Prediction System</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 { font-size: 1.45rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button.btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.btn:hover { background: #f1f5f9; }
+
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    button.btn-primary:hover { background: var(--primary-hover); }
+
+    button.btn-danger {
+      color: var(--danger-text);
+      border-color: #fecaca;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+    }
+
+    .result-box {
+      display: none;
+      border-left: 4px solid var(--primary);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-low { background: var(--success-bg); color: var(--success-text); }
+    .badge-moderate { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-high { background: var(--danger-bg); color: var(--danger-text); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    tr.highlight { background: #eff6ff; font-weight: 600; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+    }
+
+    .charts-grid img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      color: var(--danger-text);
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Parkinson's Disease Prediction System</h1>
+        <p class="subtitle">AI &amp; Machine Learning Clinical Voice Biomarker Screening</p>
+      </div>
+      <span id="activeModelBadge" class="badge badge-low">Loading model...</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('predict', this)">Predict</button>
+      <button class="tab-btn" onclick="switchTab('history', this)">Patient History</button>
+      <button class="tab-btn" onclick="switchTab('insights', this)">Model Comparison</button>
+    </div>
+
+    <!-- TAB 1: PREDICT -->
+    <section id="tab-predict" class="tab-panel active">
+      <div class="card">
+        <h2>Patient Assessment</h2>
+        <div class="actions">
+          <button type="button" class="btn" onclick="fillSample('healthy_sample')">Load Healthy Sample</button>
+          <button type="button" class="btn" onclick="fillSample('parkinsons_sample')">Load Parkinson's Sample</button>
+          <button type="button" class="btn" onclick="clearForm()">Clear</button>
+        </div>
+
+        <form id="predictForm">
+          <div class="row-3">
+            <div>
+              <label for="patientName">Patient Name</label>
+              <input id="patientName" type="text" placeholder="e.g., Ramesh Sharma" required />
+            </div>
+            <div>
+              <label for="patientAge">Age</label>
+              <input id="patientAge" type="number" min="1" max="120" placeholder="e.g., 58" required />
+            </div>
+            <div>
+              <label for="patientGender">Gender</label>
+              <select id="patientGender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <h2 style="margin-top: 16px;">Biomedical Voice Parameters (22 Features)</h2>
+          <div id="featuresContainer" class="features-grid"></div>
+
+          <div style="margin-top: 18px;">
+            <button type="submit" class="btn btn-primary">Run Prediction</button>
+            <div id="formError" class="error-msg"></div>
+          </div>
+        </form>
+      </div>
+
+      <div id="resultCard" class="card result-box">
+        <h2>Prediction Result</h2>
+        <div class="result-grid">
+          <div class="stat">
+            <div class="stat-label">Verdict</div>
+            <div id="resLabel" class="stat-value">-</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Risk Tier</div>
+            <div id="resRisk" class="stat-value">-</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Confidence</div>
+            <div id="resConfidence" class="stat-value">-</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Parkinson's Probability</div>
+            <div id="resProb" class="stat-value">-</div>
+          </div>
+        </div>
+        <p class="disclaimer">
+          Note: This AI prediction is for academic screening and decision support only—not a clinical medical diagnosis.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <h2>Saved Predictions (SQLite Database)</h2>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Age / Gender</th>
+                <th>Verdict</th>
+                <th>Confidence</th>
+                <th>Risk</th>
+                <th>Model</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="8" style="color: var(--muted);">Loading records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODEL INSIGHTS -->
+    <section id="tab-insights" class="tab-panel">
+      <div class="card">
+        <h2>ML Model Performance Comparison (Test Set %)</h2>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+                <th>Train Time (s)</th>
+              </tr>
+            </thead>
+            <tbody id="metricsBody">
+              <tr><td colspan="7" style="color: var(--muted);">Loading metrics...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Evaluation Charts</h2>
+        <div class="charts-grid">
+          <img src="/charts/01_model_comparison_bar.png" alt="Model Comparison Bar Chart" />
+          <img src="/charts/03_roc_curves.png" alt="ROC Curves" />
+          <img src="/charts/02_confusion_matrices.png" alt="Confusion Matrices" />
+          <img src="/charts/04_feature_importance.png" alt="Feature Importance" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let cachedSamples = {};
+    let featureNames = [];
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if (tabName === "history") loadHistory();
+      if (tabName === "insights") loadMetrics();
+    }
+
+    function riskBadge(level) {
+      const cls = level === "High" ? "badge-high" : level === "Moderate" ? "badge-moderate" : "badge-low";
+      return `<span class="badge ${cls}">${level}</span>`;
+    }
+
+    async function initApp() {
+      // Load active model name
+      const healthRes = await fetch("/api/health");
+      const health = await healthRes.json();
+      document.getElementById("activeModelBadge").textContent = "Active Model: " + health.active_model;
+
+      // Load 22 feature names & 2 sample patients
+      const sampleRes = await fetch("/api/samples");
+      const sampleData = await sampleRes.json();
+      featureNames = sampleData.feature_names;
+      cachedSamples = sampleData.samples;
+
+      const container = document.getElementById("featuresContainer");
+      container.innerHTML = featureNames.map(name => `
+        <div>
+          <label>${name}</label>
+          <input type="number" step="any" data-feature="${name}" required />
+        </div>
+      `).join("");
+
+      loadHistory();
+      loadMetrics();
+    }
+
+    function fillSample(sampleKey) {
+      const sample = cachedSamples[sampleKey];
+      if (!sample) return;
+
+      document.getElementById("patientName").value =
+        sampleKey === "healthy_sample" ? "Sample Healthy Patient" : "Sample PD Patient";
+      document.getElementById("patientAge").value = sampleKey === "healthy_sample" ? 52 : 64;
+      document.getElementById("patientGender").value = "Male";
+
+      document.querySelectorAll("[data-feature]").forEach(input => {
+        const key = input.getAttribute("data-feature");
+        input.value = sample.features[key];
+      });
+      document.getElementById("formError").textContent = "";
+    }
+
+    function clearForm() {
+      document.getElementById("predictForm").reset();
+      document.getElementById("resultCard").style.display = "none";
+      document.getElementById("formError").textContent = "";
+    }
+
+    document.getElementById("predictForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById("formError");
+      errorBox.textContent = "";
+
+      const features = {};
+      document.querySelectorAll("[data-feature]").forEach(input => {
+        features[input.getAttribute("data-feature")] = parseFloat(input.value);
+      });
+
+      const payload = {
+        patient_name: document.getElementById("patientName").value,
+        age: parseInt(document.getElementById("patientAge").value, 10),
+        gender: document.getElementById("patientGender").value,
+        features: features
+      };
+
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Prediction failed");
+
+        document.getElementById("resLabel").textContent = data.prediction_label;
+        document.getElementById("resRisk").innerHTML = riskBadge(data.risk_level);
+        document.getElementById("resConfidence").textContent = data.confidence_score + "%";
+        document.getElementById("resProb").textContent = data.parkinsons_probability + "%";
+        document.getElementById("resultCard").style.display = "block";
+
+        loadHistory();
+      } catch (err) {
+        errorBox.textContent = err.message;
+      }
+    });
+
+    async function loadHistory() {
+      const res = await fetch("/api/predictions");
+      const rows = await res.json();
+      const tbody = document.getElementById("historyBody");
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color: var(--muted);">No predictions saved yet. Run a prediction first.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>#${r.prediction_id}</td>
+          <td>${r.patient_name}</td>
+          <td>${r.age} / ${r.gender}</td>
+          <td>${r.prediction_label}</td>
+          <td>${r.confidence_score}%</td>
+          <td>${riskBadge(r.risk_level)}</td>
+          <td>${r.model_used}</td>
+          <td><button class="btn btn-danger" onclick="deleteRecord(${r.prediction_id})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function deleteRecord(id) {
+      await fetch(`/api/predictions/${id}`, { method: "DELETE" });
+      loadHistory();
+    }
+
+    async function loadMetrics() {
+      const res = await fetch("/api/metrics");
+      const data = await res.json();
+      const tbody = document.getElementById("metricsBody");
+
+      tbody.innerHTML = data.models.map(m => `
+        <tr class="${m.model === data.best_model ? "highlight" : ""}">
+          <td>${m.model}${m.model === data.best_model ? " (Selected)" : ""}</td>
+          <td>${m.accuracy}%</td>
+          <td>${m.precision}%</td>
+          <td>${m.recall}%</td>
+          <td>${m.f1_score}%</td>
+          <td>${m.roc_auc}%</td>
+          <td>${m.train_time_sec}s</td>
+        </tr>
+      `).join("");
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

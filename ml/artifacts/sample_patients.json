@@ -1,0 +1,56 @@
+{
+  "healthy_sample": {
+    "label": "Healthy (Actual Status: 0)",
+    "features": {
+      "MDVP:Fo(Hz)": 116.286,
+      "MDVP:Fhi(Hz)": 177.291,
+      "MDVP:Flo(Hz)": 96.983,
+      "MDVP:Jitter(%)": 0.00314,
+      "MDVP:Jitter(Abs)": 3e-05,
+      "MDVP:RAP": 0.00134,
+      "MDVP:PPQ": 0.00192,
+      "Jitter:DDP": 0.00403,
+      "MDVP:Shimmer": 0.01564,
+      "MDVP:Shimmer(dB)": 0.136,
+      "Shimmer:APQ3": 0.00667,
+      "Shimmer:APQ5": 0.0099,
+      "MDVP:APQ": 0.01691,
+      "Shimmer:DDA": 0.02001,
+      "NHR": 0.00737,
+      "HNR": 24.199,
+      "RPDE": 0.598515,
+      "DFA": 0.654331,
+      "spread1": -5.592584,
+      "spread2": 0.133917,
+      "D2": 2.058658,
+      "PPE": 0.214346
+    }
+  },
+  "parkinsons_sample": {
+    "label": "Parkinson's (Actual Status: 1)",
+    "features": {
+      "MDVP:Fo(Hz)": 110.568,
+      "MDVP:Fhi(Hz)": 125.394,
+      "MDVP:Flo(Hz)": 106.821,
+      "MDVP:Jitter(%)": 0.00462,
+      "MDVP:Jitter(Abs)": 4e-05,
+      "MDVP:RAP": 0.00226,
+      "MDVP:PPQ": 0.0028,
+      "Jitter:DDP": 0.00677,
+      "MDVP:Shimmer": 0.02199,
+      "MDVP:Shimmer(dB)": 0.197,
+      "Shimmer:APQ3": 0.01284,
+      "Shimmer:APQ5": 0.01199,
+      "MDVP:APQ": 0.01636,
+      "Shimmer:DDA": 0.03852,
+      "NHR": 0.0042,
+      "HNR": 25.82,
+      "RPDE": 0.429484,
+      "DFA": 0.81634,
+      "spread1": -5.391029,
+      "spread2": 0.250572,
+      "D2": 1.777901,
+      "PPE": 0.232744
+    }
+  }
+}
