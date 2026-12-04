@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+joblib
+fastapi==0.115.14
+uvicorn
+sqlalchemy
+pytest
+httpx
